@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathViz 数学可视化实验室</title>
+    <meta name="description" content="MathViz 是一个交互式数学可视化平台，通过创意可视化、动态交互和深度解释，让抽象的数学概念变得生动有趣。探索微积分、级数、多元微积分和曲线曲面积分。" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mathviz.example.com/" />
+    <meta property="og:title" content="MathViz - 数学可视化实验室" />
+    <meta property="og:description" content="通过交互式可视化探索数学之美：微积分、级数、多元微积分、曲面积分" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://mathviz.example.com/" />
+    <meta property="twitter:title" content="MathViz - 数学可视化实验室" />
+    <meta property="twitter:description" content="通过交互式可视化探索数学之美" />
+    <meta property="twitter:image" content="/og-image.png" />
+  </head>
+  <body>
+    <div id="root">
+      <!-- Loading Skeleton -->
+      <div class="skeleton-loader" style="min-height: 100vh; background: #FFF8F0; display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; padding: 2rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(145deg, #e5e7eb, #f3f4f6); border-radius: 24px; animation: pulse-soft 2s ease-in-out infinite;"></div>
+          <div style="width: 200px; height: 24px; margin: 0 auto 1rem; background: linear-gradient(145deg, #e5e7eb, #f3f4f6); border-radius: 12px; animation: pulse-soft 2s ease-in-out infinite 0.2s;"></div>
+          <div style="width: 300px; height: 16px; margin: 0 auto; background: linear-gradient(145deg, #f3f4f6, #e5e7eb); border-radius: 8px; animation: pulse-soft 2s ease-in-out infinite 0.4s;"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    <style>
+      @keyframes pulse-soft {
+        0%, 100% { opacity: 0.6; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.02); }
+      }
+    </style>
+  </body>
+</html>

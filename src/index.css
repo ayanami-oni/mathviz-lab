@@ -1,0 +1,236 @@
+@import 'katex/dist/katex.min.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --shadow-color-light: rgba(30, 41, 59, 0.35);
+  --shadow-color-lighter: rgba(255, 255, 255, 0.9);
+  --shadow-inset-dark: #1E293B;
+}
+
+/* Dark mode shadow variables */
+.dark {
+  --shadow-color-light: rgba(0, 0, 0, 0.5);
+  --shadow-color-lighter: rgba(30, 41, 59, 0.9);
+  --shadow-inset-dark: rgba(255, 255, 255, 0.1);
+}
+
+/* LearnHub asymmetric border effect */
+.learnhub-card {
+  border: 3px solid #1E293B;
+}
+
+/* All cards with rounded corners get dark border */
+[class*="rounded-[32px]"],
+[class*="rounded-[28px]"],
+[class*="rounded-3xl"] {
+  border: 3px solid #1E293B;
+}
+
+/* Only white background cards get the full shadow */
+.learnhub-card.bg-white,
+[class*="bg-white"][class*="rounded-[32px]"],
+[class*="bg-white"][class*="rounded-[28px]"],
+[class*="bg-white"][class*="rounded-3xl"] {
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B,
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    8px 8px 24px rgba(30, 41, 59, 0.35);
+}
+
+/* Colored cards only get the inset border effect, no outer shadow */
+.learnhub-card:not(.bg-white),
+[class*="bg-"]:not(.bg-white)[class*="rounded-[32px]"],
+[class*="bg-"]:not(.bg-white)[class*="rounded-[28px]"],
+[class*="bg-"]:not(.bg-white)[class*="rounded-3xl"] {
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B;
+}
+
+/* Soft Neumorphism Card */
+.soft-card {
+  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  border-radius: 32px;
+  border: 3px solid #1E293B;
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B,
+    -8px -8px 20px rgba(255, 255, 255, 0.9),
+    8px 8px 24px rgba(30, 41, 59, 0.35);
+  transition: all 0.3s ease;
+  will-change: transform, box-shadow;
+}
+
+.soft-card:hover {
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B,
+    -12px -12px 28px rgba(255, 255, 255, 0.95),
+    12px 12px 28px rgba(30, 41, 59, 0.45);
+  transform: translateY(-4px);
+}
+
+.soft-card:active {
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B,
+    inset 4px 4px 12px rgba(0, 0, 0, 0.1),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+}
+
+/* Colored Soft Cards */
+.soft-card-green {
+  background: linear-gradient(145deg, #e6f9f0, #d1fae5);
+  border: 3px solid #1E293B;
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B;
+}
+
+.soft-card-blue {
+  background: linear-gradient(145deg, #e0f2fe, #dbeafe);
+  border: 3px solid #1E293B;
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B;
+}
+
+.soft-card-purple {
+  background: linear-gradient(145deg, #f3e8ff, #ede9fe);
+  border: 3px solid #1E293B;
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B;
+}
+
+.soft-card-orange {
+  background: linear-gradient(145deg, #fff7ed, #ffedd5);
+  border: 3px solid #1E293B;
+  box-shadow:
+    inset -6px -6px 0 #1E293B,
+    inset 1px 1px 0 #1E293B;
+}
+
+/* Canvas container */
+.canvas-container {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.06), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+}
+
+/* Floating elements */
+.floating-element {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+  font-weight: 800;
+}
+
+/* Formula reveal animation */
+.formula-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+}
+
+.formula-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress indicator */
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  transform: scale(1.3);
+}
+
+/* Connection lines */
+.connection-line {
+  position: absolute;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  border-radius: 2px;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .floating-element,
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast,
+  .animate-pulse-soft,
+  .animate-bounce-gentle {
+    animation: none !important;
+  }
+
+  .soft-card:hover {
+    transform: none !important;
+    transition: box-shadow 0.3s ease !important;
+  }
+}
+
+/* Custom scrollbar for formula cards */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.3);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.5);
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  nav,
+  .BackToTop,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  .soft-card,
+  .learnhub-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+
+  canvas {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
